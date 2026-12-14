@@ -14,8 +14,9 @@ O LinkedIn mistura busca de emprego com feed, notificações e sugestões de con
 
 ## O que ele faz
 
-- **Esconde** Início, Minha rede, Notificações, Para empresas e Premium da barra superior.
-- **Mantém** Vagas, Mensagens e o menu "Eu" (para perfil, configurações e sair).
+- **Esconde** Início, Minha rede, Para empresas e Premium da barra superior.
+- **Mantém** Vagas, Mensagens, Notificações e o menu "Eu" (para perfil, configurações e sair).
+- **Filtra as notificações**: na página de notificações, só aparecem as que falam de vagas (novas oportunidades, vagas semelhantes, empresas contratando etc.). Curtidas, comentários e aniversários somem. O contador vermelho de Notificações também fica escondido, porque ele conta inclusive as notificações escondidas.
 - **Redireciona** `linkedin.com` e `linkedin.com/feed` direto para `linkedin.com/jobs`.
 - **Liga e desliga** pelo ícone da extensão, com o botão "Modo só vagas". A preferência fica salva e é sincronizada com a sua conta do Chrome.
 
@@ -78,7 +79,7 @@ Após cada build, recarregue a extensão em `chrome://extensions` e a aba do Lin
 
 ```
 src/
-  content.ts     roda nas páginas do LinkedIn: esconde itens e redireciona o feed
+  content.ts     roda nas páginas do LinkedIn: esconde itens, filtra notificações e redireciona o feed
   popup.ts       botão de liga/desliga
   settings.ts    lê e grava a preferência no chrome.storage
 static/
@@ -92,7 +93,7 @@ build.mjs        build com esbuild
 
 ### Se algum item voltar a aparecer
 
-O LinkedIn muda o HTML com frequência. O script acha a barra superior pelo link de Vagas, sem depender de nomes de classe, mas se algo reaparecer, os pontos a ajustar são `findNavList` e `isMeMenu` em `src/content.ts`. Issues e pull requests são bem-vindos.
+O LinkedIn muda o HTML com frequência. O script acha a barra superior pelo link de Vagas, sem depender de nomes de classe, mas se algo reaparecer, os pontos a ajustar são `findNavList` e `isMeMenu` em `src/content.ts`. Para as notificações, ajuste `findNotificationCards` (como achar cada card) e `JOB_TEXT` (quais textos contam como vaga). Issues e pull requests são bem-vindos.
 
 ## Aviso
 
