@@ -1,0 +1,9 @@
+/* Itens marcados pelo content script somem enquanto a extensão está ligada. */
+html.linkedjob-on [data-linkedjob-hidden] {
+  display: none !important;
+}
+
+/* Evita ver o feed piscar antes do redirecionamento para /jobs. */
+html.linkedjob-pending body {
+  visibility: hidden !important;
+}
